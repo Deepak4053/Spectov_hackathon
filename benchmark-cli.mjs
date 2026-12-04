@@ -1,4 +1,4 @@
-import { benchmark } from "./dist/benchmark.mjs";
+import { benchmark } from "./public/benchmark.mjs";
 import { fixtures } from "./tests/fixtures.mjs";
 
 const result = await benchmark({ attachments: await fixtures() });

@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { inflateSync } from "node:zlib";
 
-const assets = new URL("../dist/assets/", import.meta.url);
+const assets = new URL("../public/assets/", import.meta.url);
 
 function paeth(left, above, diagonal) {
   const prediction = left + above - diagonal;

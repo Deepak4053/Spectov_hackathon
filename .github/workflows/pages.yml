@@ -23,10 +23,10 @@ jobs:
           node-version: '24'
       - run: npm test
       - name: Include downloadable source
-        run: git archive --format=zip --prefix=neuroroute/ --output=dist/assets/neuroroute-source.zip HEAD
+        run: git archive --format=zip --prefix=neuroroute/ --output=public/assets/neuroroute-source.zip HEAD
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
+          path: public
 
   deploy:
     needs: build

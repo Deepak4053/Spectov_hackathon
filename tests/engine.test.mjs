@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { calculate, createHistory, runInference } from "../dist/engine.mjs";
-import { benchmark, presets } from "../dist/benchmark.mjs";
+import { calculate, createHistory, runInference } from "../public/engine.mjs";
+import { benchmark, presets } from "../public/benchmark.mjs";
 import { fixtures } from "./fixtures.mjs";
 
 test("arithmetic precedence, signed powers, invalid input and infinities", () => {

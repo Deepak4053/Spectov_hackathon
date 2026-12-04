@@ -6,7 +6,7 @@ NeuroRoute is a browser demo of adaptive AI inference. A simple question can tak
 
 ```text
 Spectov_hackathon/
-├── dist/              # Browser interface and inference engine
+├── public/            # Browser interface and inference engine
 │   ├── index.html      # Main page
 │   ├── style.css       # Interface styles
 │   ├── app.mjs         # Playground and execution graph

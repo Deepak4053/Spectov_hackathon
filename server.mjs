@@ -4,7 +4,7 @@ import { stat } from "node:fs/promises";
 import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("./dist", import.meta.url));
+const root = fileURLToPath(new URL("./public", import.meta.url));
 const model = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
 const key = process.env.GEMINI_API_KEY;
 const option = (name) => {
