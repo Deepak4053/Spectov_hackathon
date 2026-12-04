@@ -1,6 +1,6 @@
 # NeuroRoute
 
-NeuroRoute is a hackathon prototype for **SNH-AI-02**. It builds an inference graph from request features, checks the resulting evidence, and extends the graph when a first pass falls short. The default demo and benchmark run offline with zero API calls and no dependencies beyond Node.js.
+NeuroRoute is an adaptive inference workbench for teams building internal knowledge assistants and tool-using AI workflows. It builds an inference graph from request features, checks the resulting evidence, and extends the graph when a first pass falls short. The browser demo and benchmark use zero API calls. Node.js runs the local server, CLI benchmark, tests, and optional Gemini adapter.
 
 ## Run it
 
@@ -18,15 +18,15 @@ Open http://localhost:3000. Run `npm test` for tests or `npm run benchmark` for 
 2. In the repository, open **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 3. Open **Actions → Deploy NeuroRoute to GitHub Pages → Run workflow** on `main`. Once it succeeds, copy the deployment URL from **Settings → Pages**.
 
-The workflow runs the tests and publishes the API-free workbench with its media samples and a source download. The optional Gemini fallback runs through the local Node server.
+The manual workflow runs the tests and publishes the API-free workbench with its media samples. The optional Gemini fallback runs through the local Node server.
 
 ## Two-minute judge demo
 
-1. **Quick fact.** Ask for the capital of France. Show the estimator and local responder, a 3 CU run with no external calls.
-2. **Escalation.** Ask how long Northstar keeps Enterprise audit logs. The first handbook lookup cannot substantiate an answer. Watch the verifier add an expanded search, then show the cited 365-day policy.
-3. **Budget.** Keep that prompt and select 12 CU in Routing settings. Run again. The graph marks expanded retrieval as skipped and ends with Budget stop.
-4. **Tools.** Use Calculator for a numerical request, or Vision and Audio for the bundled real files. High stakes demonstrates the advisory-only stop.
-5. **Benchmark.** Run Adaptive versus Fixed. Show matching pass counts and the reduction in mean compute units. Export the CSV if judges want the case-by-case data.
+1. Click **Fast path**. Show the estimator and local responder answer a simple question using 3 compute units (CU).
+2. On the same request, click **Compare pipelines**. Show both answers, stop decisions, stage lists, and measured compute. Each pipeline receives the same prompt and budget.
+3. Click **Escalation**. The first lookup lacks evidence. The graph grows, finds the 365-day enterprise audit policy in the handbook appendix, and verifies it.
+4. Click **Budget stop**. The same question reaches the 12 CU limit before expanded retrieval fits. The graph shows the skipped stage and stop decision.
+5. Run **Benchmark** to show the 26-case evaluation. Use **Export CSV** for the full comparison.
 
 A one-sentence pitch: “NeuroRoute turns inference into a per-request execution graph, so straightforward requests stop early and uncertain requests spend their budget on the evidence they need.”
 
@@ -63,6 +63,12 @@ The bundled suite contains **26 curated requests**. Both policies use the same c
 In the verified CLI run, both passed **26/26** and used **zero API calls**. Adaptive averaged **7.85 CU** per case and fixed averaged **15.00 CU**, a **47.7% reduction**. Compute units use the component weights in `dist/engine.mjs` and approximate relative work. Engine latency is measured with a monotonic clock, after preparing the fixtures. The benchmark alternates run order and uses 21 timing samples per case. Timing varies by device, browser, and warm-up. Report the currently measured latency when presenting.
 
 The confidence display is a heuristic evidence score. The fast-path confidence setting controls when a local draft can skip verification. Media support covers low-level measurements. The local text responder covers its bundled fact bank and handbook.
+
+## Technology and data
+
+The interface uses HTML, CSS, JavaScript modules, Canvas, and Web Audio. The inference engine uses BM25 retrieval, a restricted arithmetic parser, deterministic response composition, and evidence checks. The fictional Northstar handbook, reference prompts, and bundled media samples are included in the project. DM Sans and Space Grotesk are distributed with their included open font licenses. Google Gemini is an optional remote draft provider for the local Node server.
+
+For example, an internal IT help desk could answer a routine policy lookup quickly and spend extra compute only when its first source fails to support an answer. The curated suite demonstrates this behavior for a small handbook and a handful of numerical, media, and safe-stop tasks.
 
 ## Optional Gemini fallback
 

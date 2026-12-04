@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101526">
-  <meta name="description" content="Watch NeuroRoute build an inference pathway for each request, then measure it against a fixed pipeline.">
-  <title>NeuroRoute — Adaptive Inference Lab</title>
+  <meta name="description" content="Inspect the inference route for each request and compare its outcome, latency, and compute against a fixed pipeline.">
+  <title>NeuroRoute · Inference Studio</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
@@ -24,24 +24,42 @@
     </nav>
     <div class="side-bottom">
       <div class="side-runtime"><i></i><div><strong>Local runtime</strong><small id="runtime-status">API-free mode</small></div></div>
-      <a class="download-link" href="./assets/neuroroute-source.zip" download><span data-icon="download"></span>Download source</a>
+      <a class="download-link" href="https://github.com/Deepak4053/Spectov_hackathon"><span data-icon="git"></span>View source</a>
     </div>
   </aside>
 
   <main>
     <header class="topbar">
       <div class="breadcrumb"><span data-icon="grid"></span><span>Workspace</span><span class="crumb-divider">/</span><b id="current-view">Playground</b></div>
-      <span class="challenge">SNH-AI-02</span>
     </header>
     <div class="workspace">
       <section id="playground" class="view">
         <section class="hero">
           <div class="hero-copy">
-            <div class="hero-kicker"><span></span> INFERENCE WORKBENCH</div>
-            <h1>Adaptive inference lab</h1>
-            <p>Watch each request take its own path through models, tools, and verification.</p>
+            <div class="hero-kicker">ADAPTIVE INFERENCE STUDIO</div>
+            <h1>NeuroRoute</h1>
+            <p>Inspect each request’s execution graph and compare its compute with a fixed pipeline.</p>
+            <a class="button hero-button" href="#benchmark"><span data-icon="chart"></span>Open benchmark</a>
           </div>
           <canvas id="hero-art" aria-hidden="true"></canvas>
+        </section>
+
+        <section class="scenarios" aria-label="Demo scenarios">
+          <button type="button" class="scenario" data-scenario="fast">
+            <span class="scenario-icon purple" data-icon="zap"></span>
+            <span><strong>Fast path</strong><small>Answer a simple request and stop early</small></span>
+            <span class="scenario-play" data-icon="play"></span>
+          </button>
+          <button type="button" class="scenario" data-scenario="expand">
+            <span class="scenario-icon amber" data-icon="layers"></span>
+            <span><strong>Escalation</strong><small>Search the appendix when evidence is weak</small></span>
+            <span class="scenario-play" data-icon="play"></span>
+          </button>
+          <button type="button" class="scenario" data-scenario="limit">
+            <span class="scenario-icon mint" data-icon="shield"></span>
+            <span><strong>Budget stop</strong><small>Stop the same search at 12 compute units</small></span>
+            <span class="scenario-play" data-icon="play"></span>
+          </button>
         </section>
 
         <div class="studio-grid">
@@ -77,8 +95,8 @@
                 </div>
               </details>
               <div class="form-footer">
-                <kbd>Ctrl / ⌘ + Enter</kbd>
-                <button class="button primary" id="run" type="submit"><span data-icon="play"></span> Run inference</button>
+                <button class="button secondary" id="compare" type="button"><span data-icon="chart"></span>Compare pipelines</button>
+                <button class="button primary" id="run" type="submit" title="Ctrl or Command + Enter"><span data-icon="play"></span> Run inference</button>
               </div>
               <div id="form-error" role="alert" hidden></div>
             </form>
@@ -120,6 +138,16 @@
               <div class="metric"><span>Compute cost</span><strong id="metric-cost">—</strong><small id="budget-label">Compute units</small></div>
               <div class="metric"><span>Confidence</span><strong id="metric-confidence">—</strong><small>Evidence score</small></div>
               <div class="metric"><span>API calls</span><strong id="metric-calls">—</strong><small id="token-label">External requests</small></div>
+            </div>
+          </section>
+          <section id="comparison" class="panel compare-panel" hidden>
+            <header class="panel-head">
+              <div class="panel-icon purple" data-icon="chart"></div>
+              <div><h2>Request comparison</h2><p id="comparison-scope"></p></div>
+            </header>
+            <div class="compare-content">
+              <p id="comparison-summary" class="compare-summary" aria-live="polite"></p>
+              <div id="comparison-results" class="compare-grid"></div>
             </div>
           </section>
         </div>
@@ -170,7 +198,6 @@
           <div class="explain"><p>The planner tracks a rolling average of successful stage runtimes for this browser session. It uses those estimates and the remaining compute units to decide whether a stage fits the selected budget.</p><p>Confidence reflects evidence coverage or tool reliability. Verified means the answer passed a route-specific check. A low-confidence general request can make one optional Gemini call in a locally configured app. Its result is labeled External draft.</p></div>
         </section>
       </section>
-      <footer class="workspace-footer"><span>NeuroRoute</span><span>SNH-AI-02 Hackathon Project</span></footer>
     </div>
   </main>
 </body>

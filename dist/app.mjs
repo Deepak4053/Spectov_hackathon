@@ -151,7 +151,10 @@ function renderPrompt() {
 function renderAttachment() {
   $("attachment-name").textContent = startingAttachment ? "Preparing attachment…" : attachment?.name || "";
   $("clear-attachment").hidden = !attachment && !startingAttachment;
-  $("run").disabled = busy || startingAttachment;
+  const locked = busy || startingAttachment;
+  $("run").disabled = locked;
+  $("compare").disabled = locked;
+  for (const button of document.querySelectorAll("[data-scenario]")) button.disabled = locked;
 }
 async function loadAttachment(load) {
   const sequence = ++uploadSequence;
@@ -181,16 +184,34 @@ function clearAttachment() {
 }
 
 $("presets").innerHTML = presets.map((preset, index) => `<button type="button" class="preset" data-index="${index}">${icon(preset.icon)}${html(preset.label)}</button>`).join("");
-$("presets").addEventListener("click", async event => {
-  const button = event.target.closest("[data-index]");
-  if (!button) return;
-  activePreset = Number(button.dataset.index);
+async function applyPreset(index) {
+  activePreset = index;
   const preset = presets[activePreset];
   $("prompt").value = preset.prompt;
   showError();
   clearAttachment();
   renderPrompt();
   if (preset.media) await loadAttachment(() => sample(preset.media));
+}
+$("presets").addEventListener("click", event => {
+  const button = event.target.closest("[data-index]");
+  if (button) void applyPreset(Number(button.dataset.index));
+});
+const scenarios = {
+  fast: { index: 0, budget: "22" },
+  expand: { index: 3, budget: "22" },
+  limit: { index: 3, budget: "12" },
+};
+document.querySelector(".scenarios").addEventListener("click", async event => {
+  const button = event.target.closest("[data-scenario]");
+  if (!button || busy || startingAttachment) return;
+  const { index, budget } = scenarios[button.dataset.scenario];
+  await applyPreset(index);
+  $("mode").value = "adaptive";
+  $("budget").value = budget;
+  $("deadline").value = "8000";
+  $("threshold").value = "0.87";
+  await run();
 });
 $("prompt").addEventListener("input", () => { activePreset = null; renderPrompt(); showError(); });
 $("file").addEventListener("change", async () => {
@@ -239,7 +260,8 @@ function renderGraph(state) {
       <span class="node-icon" data-icon="${COMPONENTS[node.component].icon}">${iconMarkup(COMPONENTS[node.component].icon)}</span>
       <b>${html(node.label)}</b><span class="node-status" data-icon="${statuses[node.status]}" aria-label="${html(status)}">${iconMarkup(statuses[node.status])}</span></div>`;
   }).join("")}</div>`).join("");
-  graph.innerHTML = `<canvas class="connectors" aria-hidden="true"></canvas><div class="graph-row"><div class="graph-signal" data-node="input">${icon("terminal")} Request</div></div>${rows}`;
+  const outcome = state.status ? `<div class="graph-row"><div class="graph-signal graph-outcome ${statusTone(state.status)}" data-node="outcome">${icon("check")} ${html(state.status)}</div></div>` : "";
+  graph.innerHTML = `<canvas class="connectors" aria-hidden="true"></canvas><div class="graph-row"><div class="graph-signal" data-node="input">${icon("terminal")} Request</div></div>${rows}${outcome}`;
   drawGraphLinks();
 }
 function drawGraphLinks() {
@@ -251,6 +273,10 @@ function drawGraphLinks() {
   const { ctx } = canvas;
   const bounds = graph.getBoundingClientRect();
   const edges = [{ from: "input", to: lastGraph.nodes[0]?.id }, ...lastGraph.edges];
+  if (lastGraph.status) {
+    const terminal = lastGraph.nodes.findLast(node => node.status !== "queued");
+    edges.push({ from: terminal?.id ?? "input", to: "outcome" });
+  }
   const byId = new Map([...graph.querySelectorAll("[data-node]")].map(element => [element.dataset.node, element]));
   for (const { from, to } of edges) {
     const source = byId.get(from)?.getBoundingClientRect();
@@ -297,6 +323,11 @@ async function geminiProvider(prompt, { timeoutMs }) {
   return response.json();
 }
 
+function statusTone(status) {
+  if (["Verified", "Accepted"].includes(status)) return "positive";
+  return status === "External draft" ? "external" : "caution";
+}
+
 function renderResult(result) {
   lastRun = result;
   renderGraph(result);
@@ -304,7 +335,8 @@ function renderResult(result) {
   $("answer").textContent = result.answer.text;
   $("result-status").hidden = false;
   $("result-status").textContent = result.status;
-  $("result-status").className = `tag status-tag ${["Verified", "Accepted"].includes(result.status) ? "" : result.status === "External draft" ? "external" : "caution"}`;
+  $("result-status").className = `tag status-tag ${statusTone(result.status)}`;
+  $("result-subtitle").textContent = result.mode === "fixed" ? "Fixed pipeline" : "Adaptive pipeline";
   $("citations").hidden = !result.answer.sources.length;
   $("citations").innerHTML = result.answer.sources.map(source => `<span class="citation">${icon("book")}${html(source.title)} <em>${html(source.section)}</em></span>`).join("");
   $("metric-latency").textContent = milliseconds(result.ms);
@@ -315,7 +347,30 @@ function renderResult(result) {
   $("token-label").textContent = result.tokens == null ? "External requests" : `${number(result.tokens)} provider tokens`;
 }
 
-async function run() {
+function renderComparison(adaptive, fixed) {
+  const difference = fixed.units - adaptive.units;
+  const direction = difference > 0 ? "fewer" : "more";
+  const summary = difference === 0
+    ? `Both pipelines used ${fixed.units} compute units.`
+    : `Adaptive used ${Math.abs(difference)} ${direction} compute units on this request.`;
+  const scale = Math.max(1, adaptive.units, fixed.units);
+  $("comparison-scope").textContent = `Same input and ${adaptive.budget} CU budget · No external calls`;
+  $("comparison-summary").textContent = summary;
+  $("comparison-results").innerHTML = [adaptive, fixed].map(result => {
+    const label = result.mode === "adaptive" ? "Adaptive" : "Fixed baseline";
+    const stages = result.nodes.filter(node => node.status === "done").map(node => node.label);
+    return `<article class="compare-card ${result.mode}">
+      <div class="compare-card-top"><h3>${label}</h3><span class="tag status-tag ${statusTone(result.status)}">${html(result.status)}</span></div>
+      <div class="compare-numbers"><strong>${result.units} CU</strong><span>${milliseconds(result.ms)}</span></div>
+      <progress aria-label="${label} compute" value="${result.units}" max="${scale}"></progress>
+      <p>${html(result.answer.text)}</p>
+      <small>${stages.length ? html(stages.join(" · ")) : "No completed stages"}</small>
+    </article>`;
+  }).join("");
+  $("comparison").hidden = false;
+}
+
+async function run({ comparison = false } = {}) {
   if (busy || startingAttachment) return;
   const prompt = $("prompt").value;
   if (!prompt.trim() && !attachment) {
@@ -326,14 +381,28 @@ async function run() {
   busy = true;
   renderAttachment();
   showError();
-  $("run").innerHTML = `${icon("activity")} Running…`;
+  $("comparison").hidden = true;
+  const button = $(comparison ? "compare" : "run");
+  const label = button.innerHTML;
+  button.innerHTML = `${icon("activity")} ${comparison ? "Comparing…" : "Running…"}`;
   $("result-status").hidden = true;
   $("citations").hidden = true;
-  $("answer").textContent = "Running inference…";
+  $("answer").textContent = comparison ? "Comparing both pipelines…" : "Running inference…";
+  const options = {
+    prompt, attachment, budget: Number($("budget").value), deadlineMs: Number($("deadline").value),
+    threshold: Number($("threshold").value),
+  };
   try {
+    if (comparison) {
+      const adaptive = await runInference({ ...options, mode: "adaptive" });
+      const fixed = await runInference({ ...options, mode: "fixed" });
+      renderResult(adaptive);
+      renderComparison(adaptive, fixed);
+      if (!$("playground").hidden) $("comparison").scrollIntoView({ block: "nearest" });
+      return;
+    }
     const result = await runInference({
-      prompt, attachment, mode: $("mode").value, budget: Number($("budget").value), deadlineMs: Number($("deadline").value),
-      threshold: Number($("threshold").value), provider: $("gemini").checked ? geminiProvider : null, history,
+      ...options, mode: $("mode").value, provider: $("gemini").checked ? geminiProvider : null, history,
       onUpdate: state => {
         lastGraph = state;
         if (!frame) frame = requestAnimationFrame(() => { frame = null; renderGraph(lastGraph); });
@@ -348,10 +417,11 @@ async function run() {
   } finally {
     busy = false;
     renderAttachment();
-    $("run").innerHTML = `${icon("play")} Run inference`;
+    button.innerHTML = label;
   }
 }
 $("request-form").addEventListener("submit", event => { event.preventDefault(); void run(); });
+$("compare").addEventListener("click", () => { void run({ comparison: true }); });
 
 let benchmarkResult;
 function benchmarkCard(label, value, detail) {
