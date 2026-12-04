@@ -1,2 +1,3 @@
 /.openai export-ignore
 /public/assets/neuroroute-source.zip export-ignore
+public/vendor/** linguist-vendored=true

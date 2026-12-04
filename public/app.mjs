@@ -1,5 +1,4 @@
-import { COMPONENTS, createHistory, runInference } from "./engine.mjs";
-import { benchmark, presets } from "./benchmark.mjs";
+import { COMPONENTS, benchmark, createHistory, presets, pythonReady, runInference } from "./engine.mjs";
 import { loadSample, prepareAttachment } from "./media.mjs";
 
 const icons = {
@@ -326,17 +325,6 @@ $("toggle-trace").addEventListener("click", () => {
   if (lastRun) renderTrace(lastRun);
 });
 
-async function geminiProvider(prompt, { timeoutMs }) {
-  const response = await fetch(new URL("./api/gemini", import.meta.url), {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ prompt, timeoutMs }),
-    signal: AbortSignal.timeout(Math.ceil(timeoutMs)),
-  });
-  if (!response.ok) throw new Error("Gemini request failed.");
-  return response.json();
-}
-
 function statusTone(status) {
   if (["Verified", "Accepted"].includes(status)) return "positive";
   return status === "External draft" ? "external" : "caution";
@@ -437,7 +425,7 @@ async function run({ comparison = false, exchange = null } = {}) {
   button.innerHTML = `${icon("activity")} ${comparison ? "Comparing…" : "Running…"}`;
   $("result-status").hidden = true;
   $("citations").hidden = true;
-  $("answer").textContent = comparison ? "Comparing both pipelines…" : "Running inference…";
+  $("answer").textContent = !pythonReady() ? "Starting Python in your browser…" : comparison ? "Comparing both pipelines…" : "Running inference…";
   const options = {
     prompt, attachment, budget: Number($("budget").value), deadlineMs: Number($("deadline").value),
     threshold: Number($("threshold").value),
@@ -452,7 +440,7 @@ async function run({ comparison = false, exchange = null } = {}) {
       return;
     }
     const result = await runInference({
-      ...options, mode: $("mode").value, provider: $("gemini").checked ? geminiProvider : null, history,
+      ...options, mode: $("mode").value, provider: $("gemini").checked, history,
       onUpdate: state => {
         lastGraph = state;
         if (!frame) frame = requestAnimationFrame(() => { frame = null; renderGraph(lastGraph); });
@@ -508,14 +496,13 @@ function renderBenchmark(result) {
 }
 $("run-benchmark").addEventListener("click", async () => {
   $("run-benchmark").disabled = true;
-  $("benchmark-progress").textContent = "Preparing benchmark fixtures…";
+  $("benchmark-progress").textContent = pythonReady() ? "Preparing benchmark fixtures…" : "Starting Python and preparing benchmark fixtures…";
   try {
     const [image, audio] = await Promise.all([sample("image"), sample("audio")]);
     benchmarkResult = await benchmark({
       attachments: { image, audio },
-      onProgress: async (completed, total) => {
+      onProgress: (completed, total) => {
         $("benchmark-progress").textContent = `Running case ${completed} of ${total}…`;
-        if (completed % 5 === 0) await new Promise(resolve => setTimeout(resolve, 0));
       },
     });
     renderBenchmark(benchmarkResult);

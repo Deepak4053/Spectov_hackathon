@@ -1,0 +1,5 @@
+Unmodified Pyodide 0.27.7 browser runtime, bundled for same-origin loading.
+Distribution: https://cdn.jsdelivr.net/pyodide/v0.27.7/full/
+Pyodide source: https://github.com/pyodide/pyodide/tree/0.27.7
+Python 3.12.7 standard library source: https://github.com/python/cpython/tree/v3.12.7
+The upstream licenses are included in this directory.

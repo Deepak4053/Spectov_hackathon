@@ -18,10 +18,10 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-python@v6
         with:
-          node-version: '24'
-      - run: npm test
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests
       - name: Include downloadable source
         run: git archive --format=zip --prefix=neuroroute/ --output=public/assets/neuroroute-source.zip HEAD
       - uses: actions/upload-pages-artifact@v4

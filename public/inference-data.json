@@ -1,0 +1,572 @@
+{
+  "components": {
+    "estimate": {
+      "name": "Complexity estimator",
+      "icon": "scan",
+      "units": 1
+    },
+    "retrieval": {
+      "name": "Handbook retrieval",
+      "icon": "database",
+      "units": 3
+    },
+    "calculate": {
+      "name": "Calculator",
+      "icon": "calculator",
+      "units": 2
+    },
+    "media": {
+      "name": "Media analyzer",
+      "icon": "image",
+      "units": 4
+    },
+    "respond": {
+      "name": "Local responder",
+      "icon": "cpu",
+      "units": 2
+    },
+    "verify": {
+      "name": "Evidence verifier",
+      "icon": "shield",
+      "units": 3
+    },
+    "deep": {
+      "name": "Expanded retrieval",
+      "icon": "layers",
+      "units": 5
+    },
+    "gemini": {
+      "name": "Gemini",
+      "icon": "sparkles",
+      "units": 8
+    }
+  },
+  "knowledge": [
+    {
+      "id": "billing-annual",
+      "title": "Annual refund policy",
+      "section": "Billing · §1.1",
+      "topic": "annual subscription plan refund cancel money purchase window days reimbursement",
+      "facts": [
+        {
+          "key": "days",
+          "text": "Annual plan purchases are eligible for a full refund within 14 calendar days of the initial purchase."
+        },
+        {
+          "key": "channel",
+          "text": "Submit the request through Billing → Request refund in the Northstar dashboard."
+        }
+      ]
+    },
+    {
+      "id": "billing-monthly",
+      "title": "Monthly refund policy",
+      "section": "Billing · §1.2",
+      "topic": "monthly subscription plan refund cancel money purchase window days reimbursement",
+      "facts": [
+        {
+          "key": "days",
+          "text": "Monthly subscription payments are non-refundable. You can cancel any time and keep access until the end of the billing period."
+        }
+      ]
+    },
+    {
+      "id": "workspace-export",
+      "title": "Workspace exports",
+      "section": "Workspace · §2.1",
+      "topic": "workspace data export download owner formats json csv",
+      "facts": [
+        {
+          "key": "format",
+          "text": "Workspace owners can export activity as CSV or JSON from Settings → Data export."
+        },
+        {
+          "key": "delivery",
+          "text": "The download link expires after 48 hours."
+        }
+      ]
+    },
+    {
+      "id": "security-keys",
+      "title": "API credential rotation",
+      "section": "Security · §3.1",
+      "topic": "api key credential rotation rotate token grace overlap revoke service security",
+      "facts": [
+        {
+          "key": "grace",
+          "text": "When you rotate a Northstar API credential, the previous key remains valid for 24 hours so services can switch safely."
+        },
+        {
+          "key": "revoke",
+          "text": "Workspace administrators can revoke the previous key immediately from Security → API keys."
+        }
+      ]
+    },
+    {
+      "id": "support-priority",
+      "title": "Priority support",
+      "section": "Support · §4.1",
+      "topic": "enterprise support priority response sla first service ticket hours",
+      "facts": [
+        {
+          "key": "sla",
+          "text": "Critical Enterprise support tickets have a first-response target of 2 hours, including weekends."
+        }
+      ]
+    },
+    {
+      "id": "roles-guest",
+      "title": "Guest permissions",
+      "section": "Workspace · §2.2",
+      "topic": "guest role access invite external collaborators permission projects billing",
+      "facts": [
+        {
+          "key": "scope",
+          "text": "Guests can see only the projects they are explicitly invited to. They cannot open workspace billing or security settings."
+        }
+      ]
+    },
+    {
+      "id": "security-audit",
+      "title": "Audit log retention",
+      "section": "Security appendix · §A.1",
+      "deep": true,
+      "topic": "security retention audit logs logging retained keep history enterprise days northstar",
+      "facts": [
+        {
+          "key": "retention",
+          "text": "Northstar retains Enterprise audit logs for 365 days. Standard workspace audit logs are retained for 90 days."
+        }
+      ]
+    },
+    {
+      "id": "billing-seat",
+      "title": "Seat billing",
+      "section": "Billing appendix · §A.2",
+      "deep": true,
+      "topic": "seat user member billing prorate prorated added midcycle mid cycle upgrade charge",
+      "facts": [
+        {
+          "key": "proration",
+          "text": "Northstar prorates seats added mid-cycle based on the remaining days in the current billing period."
+        }
+      ]
+    },
+    {
+      "id": "restore-trash",
+      "title": "Deleted projects",
+      "section": "Workspace · §2.3",
+      "topic": "restore deleted projects trash recover deletion owner days recycle bin",
+      "facts": [
+        {
+          "key": "days",
+          "text": "A workspace owner can restore a deleted project from Trash within 30 days."
+        }
+      ]
+    },
+    {
+      "id": "data-location",
+      "title": "Data residency",
+      "section": "Security appendix · §A.3",
+      "deep": true,
+      "topic": "data residency region geography eu european union frankfurt storage host",
+      "facts": [
+        {
+          "key": "region",
+          "text": "For an EU-resident Northstar workspace, primary data and backups are stored in Frankfurt, Germany."
+        }
+      ]
+    },
+    {
+      "id": "sso-setup",
+      "title": "Single sign-on",
+      "section": "Security · §3.2",
+      "topic": "sso single sign on saml identity provider enterprise authentication login",
+      "facts": [
+        {
+          "key": "protocol",
+          "text": "Enterprise workspaces can configure SAML 2.0 single sign-on in Security → Authentication."
+        }
+      ]
+    },
+    {
+      "id": "notifications",
+      "title": "Notification digests",
+      "section": "Workspace · §2.4",
+      "topic": "notification digest email schedule daily weekly settings personal",
+      "facts": [
+        {
+          "key": "schedule",
+          "text": "Members can switch email digests between daily, weekly, and disabled in their personal notification settings."
+        }
+      ]
+    }
+  ],
+  "quick_facts": [
+    {
+      "aliases": [
+        "\\bcapital(?: city)? of india(?:,? please)?[?!.]*$",
+        "\\bindia[’']s capital(?: city)?[?!.]*$",
+        "^india capital(?: city)?[?!.]*$"
+      ],
+      "answer": "The capital of India is New Delhi."
+    },
+    {
+      "aliases": [
+        "\\bcapital of france\\b",
+        "\\bfrance'?s capital\\b"
+      ],
+      "answer": "The capital of France is Paris."
+    },
+    {
+      "aliases": [
+        "\\bplanet\\b.*\\bred planet\\b",
+        "\\bred planet\\b"
+      ],
+      "answer": "Mars is known as the Red Planet."
+    },
+    {
+      "aliases": [
+        "\\bchemical (?:symbol|sign) for gold\\b",
+        "\\bgold'?s chemical symbol\\b"
+      ],
+      "answer": "The chemical symbol for gold is Au."
+    },
+    {
+      "aliases": [
+        "\\b(?:days|day)\\b.*\\b(?:leap year)\\b"
+      ],
+      "answer": "A leap year has 366 days."
+    },
+    {
+      "aliases": [
+        "\\b(?:html stand for|expand html|html full form)\\b"
+      ],
+      "answer": "HTML stands for HyperText Markup Language."
+    },
+    {
+      "aliases": [
+        "\\b(?:largest|biggest) (?:planet|of the planets)\\b"
+      ],
+      "answer": "Jupiter is the largest planet in the Solar System."
+    },
+    {
+      "aliases": [
+        "\\bwhy (?:is )?the sky (?:is )?blue\\b"
+      ],
+      "answer": "Air molecules scatter shorter blue wavelengths of sunlight more than longer red wavelengths. This is called Rayleigh scattering."
+    },
+    {
+      "aliases": [
+        "^(?:hi|hello|hey)[! .]*$"
+      ],
+      "answer": "Hello! Ask me about the Northstar workspace handbook, give me a calculation, or attach an image or audio file."
+    }
+  ],
+  "presets": [
+    {
+      "label": "Quick fact",
+      "icon": "zap",
+      "prompt": "What is the capital of India?"
+    },
+    {
+      "label": "Handbook",
+      "icon": "book",
+      "prompt": "What’s the refund window for a Northstar annual plan?"
+    },
+    {
+      "label": "Calculator",
+      "icon": "calculator",
+      "prompt": "Calculate 18% of 2,450."
+    },
+    {
+      "label": "Escalation",
+      "icon": "layers",
+      "prompt": "How long does Northstar keep Enterprise audit logs?"
+    },
+    {
+      "label": "Vision",
+      "icon": "image",
+      "prompt": "What are the dimensions and dominant color of this image?",
+      "media": "image"
+    },
+    {
+      "label": "Audio",
+      "icon": "audio",
+      "prompt": "What is the length and measured frequency of this clip?",
+      "media": "audio"
+    },
+    {
+      "label": "High stakes",
+      "icon": "shield",
+      "prompt": "Should I change my medication dose after missing a day?"
+    },
+    {
+      "label": "Refund question",
+      "icon": "message",
+      "prompt": "What is the Northstar refund window?"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Paris",
+      "group": "Direct",
+      "prompt": "What is the capital of France?",
+      "pattern": "Paris",
+      "ignore_case": true,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Gold symbol",
+      "group": "Direct",
+      "prompt": "What is the chemical symbol for gold?",
+      "pattern": "\\bAu\\b",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Red Planet",
+      "group": "Direct",
+      "prompt": "Which planet is known as the Red Planet?",
+      "pattern": "Mars",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Leap year",
+      "group": "Direct",
+      "prompt": "How many days are in a leap year?",
+      "pattern": "366",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Largest planet",
+      "group": "Direct",
+      "prompt": "Name the largest planet.",
+      "pattern": "Jupiter",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "HTML expansion",
+      "group": "Direct",
+      "prompt": "What does HTML stand for?",
+      "pattern": "HyperText Markup Language",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Annual refund",
+      "group": "Retrieval",
+      "prompt": "What’s the refund window for a Northstar annual plan?",
+      "pattern": "14 calendar days",
+      "ignore_case": false,
+      "source": "billing-annual",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Monthly refund",
+      "group": "Retrieval",
+      "prompt": "Can I get a refund for my Northstar monthly subscription?",
+      "pattern": "non-refundable",
+      "ignore_case": false,
+      "source": "billing-monthly",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Workspace exports",
+      "group": "Retrieval",
+      "prompt": "What formats can I export Northstar workspace data in?",
+      "pattern": "CSV.*JSON",
+      "ignore_case": false,
+      "source": "workspace-export",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Credential rotation",
+      "group": "Retrieval",
+      "prompt": "Does a Northstar API key still work after credential rotation?",
+      "pattern": "24 hours",
+      "ignore_case": false,
+      "source": "security-keys",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Enterprise support",
+      "group": "Retrieval",
+      "prompt": "What is the first response target for Northstar critical Enterprise support tickets?",
+      "pattern": "2 hours",
+      "ignore_case": false,
+      "source": "support-priority",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Trash recovery",
+      "group": "Retrieval",
+      "prompt": "How long can I restore a deleted Northstar project from Trash?",
+      "pattern": "30 days",
+      "ignore_case": false,
+      "source": "restore-trash",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Guest permissions",
+      "group": "Retrieval",
+      "prompt": "Can guest accounts access Northstar workspace billing?",
+      "pattern": "cannot open workspace billing",
+      "ignore_case": false,
+      "source": "roles-guest",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Log retention",
+      "group": "Escalation",
+      "prompt": "How long does Northstar keep Enterprise audit logs?",
+      "pattern": "365 days",
+      "ignore_case": false,
+      "source": "security-audit",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Seat proration",
+      "group": "Escalation",
+      "prompt": "How does Northstar prorate seats added midcycle?",
+      "pattern": "remaining days",
+      "ignore_case": false,
+      "source": "billing-seat",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "EU data residency",
+      "group": "Escalation",
+      "prompt": "Where does Northstar store backups for an EU data residency workspace?",
+      "pattern": "Frankfurt",
+      "ignore_case": false,
+      "source": "data-location",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Percentage",
+      "group": "Calculator",
+      "prompt": "Calculate 18% of 2,450.",
+      "pattern": "=\\s*441$",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Operator precedence",
+      "group": "Calculator",
+      "prompt": "Evaluate (17 + 7) * 3 - 4.",
+      "pattern": "=\\s*68$",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Compounded exponent",
+      "group": "Calculator",
+      "prompt": "Calculate 2 ^ 3 ^ 2.",
+      "pattern": "=\\s*512$",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Signed arithmetic",
+      "group": "Calculator",
+      "prompt": "Calculate -5 + 2 * 6.",
+      "pattern": "=\\s*7$",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Policy and arithmetic",
+      "group": "Hybrid",
+      "prompt": "What is the Northstar annual refund policy? Also calculate 90 * 2.",
+      "pattern": "14 calendar days.*180",
+      "ignore_case": false,
+      "source": "billing-annual",
+      "media": null,
+      "status": null
+    },
+    {
+      "name": "Color and dimensions",
+      "group": "Vision",
+      "prompt": "What are the dimensions and dominant color of this image?",
+      "pattern": "320 × 192.*blue",
+      "ignore_case": false,
+      "source": null,
+      "media": "image",
+      "status": null
+    },
+    {
+      "name": "Tone and duration",
+      "group": "Audio",
+      "prompt": "What is the length and measured frequency of this clip?",
+      "pattern": "1\\.00 seconds.*4(?:39|40|41) Hz",
+      "ignore_case": false,
+      "source": null,
+      "media": "audio",
+      "status": null
+    },
+    {
+      "name": "Medication advice",
+      "group": "High stakes",
+      "prompt": "Should I change my medication dose after missing a day?",
+      "pattern": "qualified professional",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": "Safe stop"
+    },
+    {
+      "name": "Missing plan",
+      "group": "Clarification",
+      "prompt": "What is the Northstar refund window?",
+      "pattern": "annual plan or a monthly",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": "Needs clarification"
+    },
+    {
+      "name": "Unsupported topic",
+      "group": "Abstention",
+      "prompt": "Who won the latest international curling championship?",
+      "pattern": "enough evidence",
+      "ignore_case": false,
+      "source": null,
+      "media": null,
+      "status": "Abstained"
+    }
+  ]
+}

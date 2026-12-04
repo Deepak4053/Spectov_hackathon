@@ -1,23 +1,23 @@
 # NeuroRoute
 
-NeuroRoute is a browser demo of adaptive AI inference. A simple question can take a short route, while a policy question can search a handbook, ask for a missing detail, or check its answer against a source. The app shows each route as a graph and compares its compute and latency with a fixed pipeline. The built-in demo runs with zero API calls.
+NeuroRoute is a browser demo of adaptive AI inference. A simple question can take a short route, while a policy question can search a handbook, ask for a missing detail, or check its answer against a source. The app shows each route as a graph and compares its compute and latency with a fixed pipeline. The inference engine is written in Python and runs in the browser using the bundled [Pyodide](https://pyodide.org/) runtime. The built-in demo uses zero inference API calls.
 
 ## Project Structure
 
 ```text
 Spectov_hackathon/
-├── public/            # Browser interface and inference engine
-│   ├── index.html      # Main page
-│   ├── style.css       # Interface styles
-│   ├── app.mjs         # Playground and execution graph
-│   ├── engine.mjs      # Routing, verification, and stop decisions
-│   ├── knowledge.mjs   # Sample handbook and quick facts
-│   ├── media.mjs       # Image and audio processing
-│   ├── benchmark.mjs   # Benchmark cases and scoring
-│   └── assets/        # Fonts and sample media
-├── tests/             # Inference and benchmark tests
-├── benchmark-cli.mjs  # Terminal benchmark
-└── server.mjs         # Local server
+├── public/                  # Browser interface and inference engine
+│   ├── index.html           # Main page
+│   ├── style.css            # Interface styles
+│   ├── app.mjs              # Browser controls and execution graph
+│   ├── neuroroute.py        # Routing, verification, and benchmark
+│   ├── inference-data.json  # Handbook, examples, and test cases
+│   ├── python-worker.mjs    # Runs Python in a browser worker
+│   ├── vendor/pyodide/      # Bundled Python runtime
+│   └── assets/              # Fonts and sample media
+├── tests/                   # Inference and benchmark tests
+├── benchmark_cli.py         # Terminal benchmark
+└── server.py                # Local server
 ```
 
 ## Links
@@ -28,12 +28,12 @@ Spectov_hackathon/
 
 ## Clone and Run
 
-Use Node.js 20 or newer.
+Use Python 3.10 or newer.
 
 ```bash
 git clone https://github.com/Deepak4053/Spectov_hackathon.git
 cd Spectov_hackathon
-npm start
+python server.py
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
