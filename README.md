@@ -28,6 +28,8 @@ The manual workflow runs the tests and publishes the API-free workbench with its
 4. Click **Budget stop**. The same question reaches the 12 CU limit before expanded retrieval fits. The graph shows the skipped stage and stop decision.
 5. Run **Benchmark** to show the 26-case evaluation. Use **Export CSV** for the full comparison.
 
+For a conversational example, click **Ask a follow-up**. Pick a plan and check that the cited refund policy matches your reply.
+
 A one-sentence pitch: “NeuroRoute turns inference into a per-request execution graph, so straightforward requests stop early and uncertain requests spend their budget on the evidence they need.”
 
 ## Architecture

@@ -37,6 +37,25 @@ test("the Quick fact example and India capital variants use the offline route", 
   }
 });
 
+test("the refund follow-up routes each plan to its own source", async () => {
+  const { prompt } = presets.find(preset => preset.label === "Refund question");
+  const first = await runInference({ prompt });
+  assert.equal(first.status, "Needs clarification");
+  assert.deepEqual(first.answer.choices, ["Annual plan", "Monthly subscription"]);
+
+  const expected = [
+    ["Annual plan", "billing-annual", /14 calendar days/],
+    ["Monthly subscription", "billing-monthly", /non-refundable/],
+  ];
+  for (const [reply, source, answer] of expected) {
+    const result = await runInference({ prompt: prompt + "\nPlan: " + reply + "." });
+    assert.equal(result.status, "Verified");
+    assert.match(result.answer.text, answer);
+    assert.equal(result.answer.sources[0].id, source);
+    assert.equal(result.calls, 0);
+  }
+});
+
 test("expanded retrieval grows the DAG and verifies the regenerated answer", async () => {
   const result = await runInference({ prompt: "How long does Northstar keep Enterprise audit logs?" });
   assert.equal(result.status, "Verified");

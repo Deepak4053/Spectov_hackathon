@@ -43,7 +43,13 @@ function retrieve(prompt, full = false) {
 
   // The refund docs share vocabulary. An explicit plan is required to distinguish them.
   if (first.id.startsWith("billing-") && /refund/i.test(prompt) && !/\b(annual|yearly|monthly)\b/i.test(prompt)) {
-    return { kind: "clarify", text: "Is this for an annual plan or a monthly subscription? Northstar has different refund policies for each.", confidence: 0.76, sources: [] };
+    return {
+      kind: "clarify",
+      text: "Is this for an annual plan or a monthly subscription? Northstar has different refund policies for each.",
+      choices: ["Annual plan", "Monthly subscription"],
+      confidence: 0.76,
+      sources: [],
+    };
   }
   const recognizable = query.filter(word => indices[1].frequencies.has(word)).length;
   if (first.hits / recognizable < 0.55) return { kind: "unknown", confidence: 0.37, sources: [] };

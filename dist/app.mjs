@@ -131,6 +131,7 @@ let startingAttachment = false;
 let activePreset = 1;
 let lastGraph = null;
 let lastRun = null;
+let followUp = null;
 let frame;
 const sampleCache = new Map();
 function sample(type) {
@@ -188,6 +189,7 @@ function clearAttachment() {
 
 $("presets").innerHTML = presets.map((preset, index) => `<button type="button" class="preset" data-index="${index}">${icon(preset.icon)}${html(preset.label)}</button>`).join("");
 async function applyPreset(index) {
+  clearFollowUp();
   activePreset = index;
   const preset = presets[activePreset];
   $("prompt").value = preset.prompt;
@@ -202,6 +204,7 @@ $("presets").addEventListener("click", event => {
 });
 const scenarios = {
   fast: { index: 0, budget: "22" },
+  clarify: { index: 7, budget: "22" },
   expand: { index: 3, budget: "22" },
   limit: { index: 3, budget: "12" },
 };
@@ -215,14 +218,19 @@ $("playground").addEventListener("click", async event => {
   $("deadline").value = "8000";
   $("threshold").value = "0.87";
   await run();
-  if (button.hasAttribute("data-scroll-to-request") && !$("playground").hidden) {
-    $("request-builder").scrollIntoView({ block: "start" });
-  }
+  const target = button.dataset.scrollTarget;
+  if (target && !$("playground").hidden) $(target).scrollIntoView({ block: "nearest" });
 });
-$("prompt").addEventListener("input", () => { activePreset = null; renderPrompt(); showError(); });
+$("prompt").addEventListener("input", () => {
+  clearFollowUp();
+  activePreset = null;
+  renderPrompt();
+  showError();
+});
 $("file").addEventListener("change", async () => {
   const [file] = $("file").files;
   if (!file) return;
+  clearFollowUp();
   showError();
   activePreset = null;
   renderPrompt();
@@ -334,11 +342,44 @@ function statusTone(status) {
   return status === "External draft" ? "external" : "caution";
 }
 
-function renderResult(result) {
+function routeReason(result) {
+  if (result.status === "Needs clarification") return "The right refund policy depends on the plan. A reply lets NeuroRoute check the matching source.";
+  if (result.status === "External draft") return result.events.at(-1);
+  const checkpoint = result.nodes.findLast(node => node.note)?.note;
+  const expanded = result.nodes.some(node => node.component === "deep" && node.status === "done");
+  if (expanded) return ["The first handbook search came up short, so NeuroRoute searched the appendix.", checkpoint].filter(Boolean).join(" ");
+  return checkpoint ?? (result.status === "Accepted" ? "The first answer passed the confidence check." : "");
+}
+
+function clearFollowUp() {
+  followUp = null;
+  $("follow-up").hidden = true;
+}
+
+function renderClarification(result, prompt, exchange) {
+  if (exchange) {
+    $("clarification-question").textContent = exchange.question;
+    $("clarification-reply").textContent = exchange.reply;
+    $("clarification-context").hidden = false;
+  }
+  const choices = result.answer.choices;
+  if (!choices?.length || $("prompt").value !== prompt || attachment || startingAttachment) return;
+  followUp = { prompt, question: result.answer.text, choices };
+  $("follow-up-choices").innerHTML = choices.map((choice, index) =>
+    `<button type="button" class="button secondary" data-choice="${index}">${html(choice)}</button>`
+  ).join("");
+  $("follow-up").hidden = false;
+}
+
+function renderResult(result, prompt, exchange = null) {
   lastRun = result;
   renderGraph(result);
   renderTrace(result);
+  const reason = routeReason(result);
+  $("route-reason").textContent = reason || "";
+  $("route-note").hidden = !reason;
   $("answer").textContent = result.answer.text;
+  renderClarification(result, prompt, exchange);
   $("result-status").hidden = false;
   $("result-status").textContent = result.status;
   $("result-status").className = `tag status-tag ${statusTone(result.status)}`;
@@ -376,7 +417,7 @@ function renderComparison(adaptive, fixed) {
   $("comparison").hidden = false;
 }
 
-async function run({ comparison = false } = {}) {
+async function run({ comparison = false, exchange = null } = {}) {
   if (busy || startingAttachment) return;
   const prompt = $("prompt").value;
   if (!prompt.trim() && !attachment) {
@@ -385,6 +426,9 @@ async function run({ comparison = false } = {}) {
     return;
   }
   busy = true;
+  clearFollowUp();
+  $("clarification-context").hidden = true;
+  $("route-note").hidden = true;
   renderAttachment();
   showError();
   $("comparison").hidden = true;
@@ -402,7 +446,7 @@ async function run({ comparison = false } = {}) {
     if (comparison) {
       const adaptive = await runInference({ ...options, mode: "adaptive" });
       const fixed = await runInference({ ...options, mode: "fixed" });
-      renderResult(adaptive);
+      renderResult(adaptive, prompt);
       renderComparison(adaptive, fixed);
       if (!$("playground").hidden) $("comparison").scrollIntoView({ block: "nearest" });
       return;
@@ -416,7 +460,7 @@ async function run({ comparison = false } = {}) {
     });
     cancelAnimationFrame(frame);
     frame = null;
-    renderResult(result);
+    renderResult(result, prompt, exchange);
   } catch (error) {
     showError(error.message || "Inference failed.");
     $("answer").textContent = "The current run did not complete.";
@@ -428,6 +472,21 @@ async function run({ comparison = false } = {}) {
 }
 $("request-form").addEventListener("submit", event => { event.preventDefault(); void run(); });
 $("compare").addEventListener("click", () => { void run({ comparison: true }); });
+
+$("follow-up-choices").addEventListener("click", async event => {
+  const button = event.target.closest("[data-choice]");
+  if (!button || !followUp || busy || startingAttachment) return;
+  const { prompt, question, choices } = followUp;
+  const reply = choices[Number(button.dataset.choice)];
+  if (!reply) return;
+  const context = `\nPlan: ${reply}.`;
+  const input = $("prompt");
+  input.value = prompt.trim().slice(0, input.maxLength - context.length) + context;
+  activePreset = null;
+  renderPrompt();
+  await run({ exchange: { question, reply } });
+  if (!$("playground").hidden) $("answer").focus({ preventScroll: true });
+});
 
 let benchmarkResult;
 function benchmarkCard(label, value, detail) {

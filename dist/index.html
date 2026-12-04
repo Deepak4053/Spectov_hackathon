@@ -41,7 +41,7 @@
             <h1>Welcome to <span>NeuroRoute.</span></h1>
             <p>Some questions need a quick answer. Others need a source or a second check. NeuroRoute chooses which steps to take and shows you what happened.</p>
             <div class="hero-actions">
-              <button type="button" class="button primary welcome-start" data-scenario="fast" data-scroll-to-request><span data-icon="play"></span>Try a quick question</button>
+              <button type="button" class="button primary welcome-start" data-scenario="fast" data-scroll-target="request-builder"><span data-icon="play"></span>Try a quick question</button>
               <a class="button hero-button" href="#benchmark"><span data-icon="chart"></span>Open benchmark</a>
             </div>
           </div>
@@ -60,6 +60,11 @@
           <button type="button" class="scenario" data-scenario="fast">
             <span class="scenario-icon purple" data-icon="zap"></span>
             <span><strong>Fast path</strong><small>Answer a simple request and stop early</small></span>
+            <span class="scenario-play" data-icon="play"></span>
+          </button>
+          <button type="button" class="scenario scenario-conversation" data-scenario="clarify" data-scroll-target="response-panel">
+            <span class="scenario-icon purple" data-icon="message"></span>
+            <span><strong>Ask a follow-up</strong><small>See how your reply changes the answer</small></span>
             <span class="scenario-play" data-icon="play"></span>
           </button>
           <button type="button" class="scenario" data-scenario="expand">
@@ -123,6 +128,9 @@
             <div id="graph" class="graph">
               <div class="graph-empty">Run a request to see the generated graph.</div>
             </div>
+            <aside class="route-note" id="route-note" hidden>
+              <span data-icon="git"></span><div><strong>Why this route?</strong><p id="route-reason"></p></div>
+            </aside>
             <div class="graph-footer">
               <div class="graph-legend"><span><i class="legend-done"></i> Executed</span><span><i class="legend-escalation"></i> Escalation</span><span><i class="legend-skipped"></i> Skipped</span></div>
               <button id="toggle-trace" type="button" class="text-button" aria-expanded="false">View trace <span data-icon="chevron"></span></button>
@@ -130,13 +138,21 @@
             <div id="trace-details" hidden></div>
           </section>
 
-          <section class="panel response">
+          <section class="panel response" id="response-panel">
             <header class="panel-head">
               <div class="panel-icon mint" data-icon="message"></div>
               <div><h2>Inference result</h2><p id="result-subtitle">Answer and supporting evidence</p></div>
               <span id="result-status" class="tag status-tag" hidden></span>
             </header>
-            <div id="answer" class="answer" aria-live="polite">Your answer will appear here.</div>
+            <div class="clarification-context" id="clarification-context" hidden>
+              <p><strong>NeuroRoute asked</strong><span id="clarification-question"></span></p>
+              <p><strong>You replied</strong><span id="clarification-reply"></span></p>
+            </div>
+            <div id="answer" class="answer" tabindex="-1" aria-live="polite">Your answer will appear here.</div>
+            <section class="follow-up" id="follow-up" aria-labelledby="follow-up-title" hidden>
+              <h3 id="follow-up-title">Reply with your plan</h3>
+              <div class="follow-up-choices" id="follow-up-choices"></div>
+            </section>
             <div id="citations" class="citations" hidden></div>
           </section>
 
