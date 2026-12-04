@@ -21,6 +21,7 @@
       <a href="#playground" class="nav-link active" data-view="playground"><span data-icon="terminal"></span>Playground</a>
       <a href="#benchmark" class="nav-link" data-view="benchmark"><span data-icon="chart"></span>Benchmark</a>
       <a href="#architecture" class="nav-link" data-view="architecture"><span data-icon="git"></span>Architecture</a>
+      <a href="#about" class="nav-link" data-view="about"><span data-icon="user"></span>About Me</a>
     </nav>
     <div class="side-bottom">
       <div class="side-runtime"><i></i><div><strong>Local runtime</strong><small id="runtime-status">API-free mode</small></div></div>
@@ -37,10 +38,21 @@
         <section class="hero">
           <div class="hero-copy">
             <div class="hero-kicker">ADAPTIVE INFERENCE STUDIO</div>
-            <h1>NeuroRoute</h1>
-            <p>Inspect each request’s execution graph and compare its compute with a fixed pipeline.</p>
-            <a class="button hero-button" href="#benchmark"><span data-icon="chart"></span>Open benchmark</a>
+            <h1>Welcome to <span>NeuroRoute.</span></h1>
+            <p>Some questions need a quick answer. Others need a source or a second check. NeuroRoute chooses which steps to take and shows you what happened.</p>
+            <div class="hero-actions">
+              <button type="button" class="button primary welcome-start" data-scenario="fast" data-scroll-to-request><span data-icon="play"></span>Try a quick question</button>
+              <a class="button hero-button" href="#benchmark"><span data-icon="chart"></span>Open benchmark</a>
+            </div>
           </div>
+          <section class="welcome-guide" aria-labelledby="welcome-guide-title">
+            <h2 id="welcome-guide-title">How it works</h2>
+            <ol>
+              <li><span data-icon="message"></span><div><strong>Ask something</strong><p>Try a sample question or type your own.</p></div></li>
+              <li><span data-icon="git"></span><div><strong>Watch the route</strong><p>See when it looks up a source, calculates, or checks its answer.</p></div></li>
+              <li><span data-icon="check"></span><div><strong>Read the result</strong><p>See the answer, or why the run stopped.</p></div></li>
+            </ol>
+          </section>
           <canvas id="hero-art" aria-hidden="true"></canvas>
         </section>
 
@@ -63,7 +75,7 @@
         </section>
 
         <div class="studio-grid">
-          <section class="panel request">
+          <section id="request-builder" class="panel request">
             <header class="panel-head">
               <div class="panel-icon purple" data-icon="terminal"></div>
               <div><h2>Request builder</h2><p>Configure an inference run</p></div>
@@ -197,6 +209,34 @@
           <header class="panel-head"><div class="panel-icon purple" data-icon="sliders"></div><div><h2>Budget and confidence</h2></div></header>
           <div class="explain"><p>The planner tracks a rolling average of successful stage runtimes for this browser session. It uses those estimates and the remaining compute units to decide whether a stage fits the selected budget.</p><p>Confidence reflects evidence coverage or tool reliability. Verified means the answer passed a route-specific check. A low-confidence general request can make one optional Gemini call in a locally configured app. Its result is labeled External draft.</p></div>
         </section>
+      </section>
+      <section id="about" class="view" aria-labelledby="about-title" hidden>
+        <header class="about-intro">
+          <div class="creator-mark" aria-hidden="true">DG</div>
+          <div>
+            <div class="eyebrow">ABOUT ME</div>
+            <h1 id="about-title">Hi, I’m Deepak Kumar Gaund.</h1>
+            <p>I study Electronics and Communication Engineering at MNNIT Allahabad. I started NeuroRoute as a hackathon project to make the decisions behind an AI answer easier to see.</p>
+            <a class="button secondary" href="https://github.com/Deepak4053"><span data-icon="git"></span>My GitHub</a>
+          </div>
+        </header>
+        <div class="about-grid">
+          <article class="panel about-card">
+            <span class="panel-icon purple" data-icon="message"></span>
+            <h2>Why I chose this problem</h2>
+            <p>A quick fact and a company policy can look like two short questions. The policy may need a source, and a first lookup can miss it. I wanted to make that difference visible.</p>
+          </article>
+          <article class="panel about-card">
+            <span class="panel-icon mint" data-icon="layers"></span>
+            <h2>The experiment I’d show you</h2>
+            <p>Try the audit log question in Escalation, then repeat it in Budget stop. It’s the same question. You can see why one run searches further and the other stops before the extra step.</p>
+            <a class="text-button" href="#playground">Try it in the playground</a>
+          </article>
+        </div>
+        <aside class="about-note">
+          <h2>How I made NeuroRoute</h2>
+          <p>I developed the prototype with AI assistance. The demo runs in your browser using a fictional handbook and sample inputs. The optional Gemini integration is available in the local app.</p>
+        </aside>
       </section>
     </div>
   </main>

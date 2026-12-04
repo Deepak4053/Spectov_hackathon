@@ -4,6 +4,7 @@ import { loadSample, prepareAttachment } from "./media.mjs";
 
 const icons = {
   logo: '<path d="M5 12h4l4-5h5M9 12l4 5h5"/><circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="18" cy="7" r="1.3" fill="currentColor"/><circle cx="18" cy="17" r="1.3" fill="currentColor"/>',
+  user: '<circle cx="12" cy="8" r="3.2"/><path d="M5 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v2"/>',
   terminal: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/>',
   chart: '<path d="M3 3v18h18M8 16v-4m5 4V8m5 8V5"/>',
   git: '<rect x="2.8" y="9" width="5.5" height="6" rx="1"/><rect x="15.7" y="3" width="5.5" height="6" rx="1"/><rect x="15.7" y="15" width="5.5" height="6" rx="1"/><path d="M8.3 12h3.3m0 0V6h4.1m-4.1 6v6h4.1"/>',
@@ -39,18 +40,20 @@ const milliseconds = value => `${value < 1 ? value.toFixed(3) : number(value, 2)
 const html = value => String(value).replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
 for (const element of document.querySelectorAll("[data-icon]")) element.innerHTML = iconMarkup(element.dataset.icon);
 
-const views = ["playground", "benchmark", "architecture"];
+const views = {
+  playground: "Playground", benchmark: "Benchmark", architecture: "Architecture", about: "About Me",
+};
 function switchView() {
   const target = location.hash.slice(1);
-  const active = views.includes(target) ? target : "playground";
-  for (const name of views) $(name).hidden = name !== active;
+  const active = Object.hasOwn(views, target) ? target : "playground";
+  for (const name of Object.keys(views)) $(name).hidden = name !== active;
   for (const link of document.querySelectorAll("[data-view]")) {
     const selected = link.dataset.view === active;
     link.classList.toggle("active", selected);
     if (selected) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  $("current-view").textContent = active[0].toUpperCase() + active.slice(1);
+  $("current-view").textContent = views[active];
   if (active === "playground") requestAnimationFrame(() => { drawHero(); drawGraphLinks(); });
 }
 window.addEventListener("hashchange", switchView);
@@ -202,7 +205,7 @@ const scenarios = {
   expand: { index: 3, budget: "22" },
   limit: { index: 3, budget: "12" },
 };
-document.querySelector(".scenarios").addEventListener("click", async event => {
+$("playground").addEventListener("click", async event => {
   const button = event.target.closest("[data-scenario]");
   if (!button || busy || startingAttachment) return;
   const { index, budget } = scenarios[button.dataset.scenario];
@@ -212,6 +215,9 @@ document.querySelector(".scenarios").addEventListener("click", async event => {
   $("deadline").value = "8000";
   $("threshold").value = "0.87";
   await run();
+  if (button.hasAttribute("data-scroll-to-request") && !$("playground").hidden) {
+    $("request-builder").scrollIntoView({ block: "start" });
+  }
 });
 $("prompt").addEventListener("input", () => { activePreset = null; renderPrompt(); showError(); });
 $("file").addEventListener("change", async () => {
