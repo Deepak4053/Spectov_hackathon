@@ -22,6 +22,7 @@ Spectov_hackathon/
 
 ## Links
 
+- [Live demo](https://neuroroutebydeepak.netlify.app/)
 - [GitHub repository](https://github.com/Deepak4053/Spectov_hackathon)
 - [Download the source ZIP](https://github.com/Deepak4053/Spectov_hackathon/archive/refs/heads/main.zip)
 
