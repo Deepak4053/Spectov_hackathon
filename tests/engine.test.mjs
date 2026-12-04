@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { calculate, createHistory, runInference } from "../dist/engine.mjs";
-import { benchmark } from "../dist/benchmark.mjs";
+import { benchmark, presets } from "../dist/benchmark.mjs";
 import { fixtures } from "./fixtures.mjs";
 
 test("arithmetic precedence, signed powers, invalid input and infinities", () => {
@@ -16,8 +16,25 @@ test("arithmetic precedence, signed powers, invalid input and infinities", () =>
 test("direct route stops at acceptance without retrieval, tools or review", async () => {
   const result = await runInference({ prompt: "What is the capital of France?" });
   assert.equal(result.status, "Accepted");
+  assert.match(result.answer.text, /Paris/);
   assert.deepEqual(result.nodes.map(node => node.component), ["estimate", "respond"]);
   assert.equal(result.units, 3);
+});
+
+test("the Quick fact example and India capital variants use the offline route", async () => {
+  const prompts = [
+    presets.find(preset => preset.label === "Quick fact").prompt,
+    "What is India’s capital?",
+    "Capital city of India?",
+    "India capital?",
+  ];
+  for (const prompt of prompts) {
+    const result = await runInference({ prompt });
+    assert.equal(result.answer.text, "The capital of India is New Delhi.");
+    assert.equal(result.status, "Accepted");
+    assert.equal(result.units, 3);
+    assert.equal(result.calls, 0);
+  }
 });
 
 test("expanded retrieval grows the DAG and verifies the regenerated answer", async () => {

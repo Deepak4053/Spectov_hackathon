@@ -1,7 +1,7 @@
 import { runInference } from "./engine.mjs";
 
 export const presets = [
-  { label: "Quick fact", icon: "zap", prompt: "What is the capital of France?" },
+  { label: "Quick fact", icon: "zap", prompt: "What is the capital of India?" },
   { label: "Handbook", icon: "book", prompt: "What’s the refund window for a Northstar annual plan?" },
   { label: "Calculator", icon: "calculator", prompt: "Calculate 18% of 2,450." },
   { label: "Escalation", icon: "layers", prompt: "How long does Northstar keep Enterprise audit logs?" },
@@ -11,7 +11,7 @@ export const presets = [
 ];
 
 const cases = [
-  ["Paris", "Direct", presets[0].prompt, /Paris/i],
+  ["Paris", "Direct", "What is the capital of France?", /Paris/i],
   ["Gold symbol", "Direct", "What is the chemical symbol for gold?", /\bAu\b/],
   ["Red Planet", "Direct", "Which planet is known as the Red Planet?", /Mars/],
   ["Leap year", "Direct", "How many days are in a leap year?", /366/],

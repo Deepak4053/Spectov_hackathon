@@ -26,6 +26,8 @@ export const knowledge = [
 ];
 
 export const quickFacts = [
+  { aliases: [/\bcapital(?: city)? of india(?:,? please)?[?!.]*$/i, /\bindia[’']s capital(?: city)?[?!.]*$/i, /^india capital(?: city)?[?!.]*$/i],
+    answer: "The capital of India is New Delhi." },
   { aliases: [/\bcapital of france\b/i, /\bfrance'?s capital\b/i], answer: "The capital of France is Paris." },
   { aliases: [/\bplanet\b.*\bred planet\b/i, /\bred planet\b/i], answer: "Mars is known as the Red Planet." },
   { aliases: [/\bchemical (?:symbol|sign) for gold\b/i, /\bgold'?s chemical symbol\b/i], answer: "The chemical symbol for gold is Au." },
